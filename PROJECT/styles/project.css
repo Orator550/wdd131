@@ -697,49 +697,157 @@ footer {
 }
 
 
-/* TOOLKIT SECTION */
+/* =========================
+   CREATIVE TOOLKIT
+   ========================= */
 
 .toolkit-section {
-    background: #111111;
-    padding: 85px 0;
+    padding: 80px 8%;
+    background: var(--dark-gray);
 }
 
-.toolkit-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-    margin-top: 40px;
+/* Section heading */
+.toolkit-section .section-heading {
+    max-width: 750px;
+    margin: 0 auto 50px;
+    text-align: center;
 }
 
-.tool-card {
-    background: #1a1a1a;
-    border: 1px solid #292929;
-    border-radius: 12px;
-    padding: 28px 22px;
-    transition: 0.3s;
+.toolkit-section .eyebrow {
+    color: var(--pink);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
 }
 
-.tool-card:hover {
-    transform: translateY(-7px);
-    border-color: #ff4fa3;
-}
-
-.tool-icon {
+.toolkit-section .section-heading h2 {
+    color: var(--white);
     font-size: 2.5rem;
     margin-bottom: 18px;
 }
 
+.toolkit-section .section-heading p {
+    color: var(--gray);
+    line-height: 1.8;
+}
+
+/* Toolkit grid */
+.toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual tool cards */
+.tool-card {
+    background: var(--black);
+    border: 1px solid rgba(255, 79, 163, 0.2);
+    border-radius: 18px;
+    padding: 35px 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--pink);
+    box-shadow: 0 10px 30px rgba(255, 79, 163, 0.12);
+}
+
+/* Toolkit icons */
+.tool-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 79, 163, 0.1);
+    border: 1px solid rgba(255, 79, 163, 0.25);
+    border-radius: 20px;
+    color: var(--pink);
+    font-size: 2rem;
+    margin-bottom: 22px;
+    transition: all 0.3s ease;
+}
+
+.tool-card:hover .tool-icon {
+    color: var(--black);
+    background: var(--pink);
+    border-color: var(--pink);
+    transform: scale(1.08);
+}
+
+/* Tool titles */
 .tool-card h3 {
-    color: #19d3c5;
-    margin-bottom: 12px;
+    color: var(--white);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
 }
 
+/* Tool descriptions */
 .tool-card p {
-    color: #aaa;
-    line-height: 1.7;
+    color: var(--gray);
     font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    flex-grow: 1;
 }
 
+/* Toolkit links */
+.tool-card a {
+    color: var(--pink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.tool-card a:hover {
+    color: #19d3c5;
+}
+
+.tool-card a i {
+    font-size: 0.75rem;
+    margin-left: 5px;
+}
+
+
+/* =========================
+   TOOLKIT RESPONSIVENESS
+   ========================= */
+
+@media (max-width: 1000px) {
+    .toolkit-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .toolkit-section {
+        padding: 60px 6%;
+    }
+
+    .toolkit-section .section-heading h2 {
+        font-size: 2rem;
+    }
+
+    .toolkit-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tool-card {
+        padding: 30px 22px;
+    }
+}
 
 /* CREATIVE PROCESS */
 
@@ -1321,6 +1429,311 @@ footer {
     .connect-cta {
         padding-top: 60px;
         padding-bottom: 60px;
+    }
+
+}
+
+/* =========================================
+   T.Q. GROW PAGE
+========================================= */
+
+/* HERO */
+
+.grow-hero {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #08080d;
+}
+
+.grow-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.grow-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            rgba(5, 5, 12, 0.95),
+            rgba(5, 5, 12, 0.72),
+            rgba(5, 5, 12, 0.12));
+}
+
+.grow-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 90px 8%;
+}
+
+.grow-eyebrow {
+    color: #ff4fa3;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+}
+
+.grow-hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.12;
+    margin: 20px 0;
+}
+
+.grow-hero-content h1 span {
+    display: block;
+    color: #ff4fa3;
+}
+
+.grow-hero-content>p:not(.grow-eyebrow) {
+    color: #dedee5;
+    line-height: 1.8;
+    max-width: 570px;
+    margin-bottom: 30px;
+}
+
+.grow-button {
+    display: inline-block;
+    background: #ff4fa3;
+    color: #08080d;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.grow-button:hover {
+    background: #36dce8;
+    transform: translateY(-3px);
+}
+
+/* INTRODUCTION */
+
+.grow-intro {
+    text-align: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.grow-intro h2 span,
+.grow-page h2 span {
+    color: #ff4fa3;
+}
+
+.grow-intro>p:last-child {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+/* ALGORITHM */
+
+.algorithm-section {
+    background: linear-gradient(135deg,
+            #11101c,
+            #17102b,
+            #09232b);
+}
+
+.algorithm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.algorithm-card {
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 79, 163, 0.3);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.algorithm-card:hover {
+    border-color: #36dce8;
+    transform: translateY(-5px);
+}
+
+.algorithm-number {
+    color: #ff4fa3;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.algorithm-card h3 {
+    margin: 15px 0 10px;
+}
+
+.algorithm-card p {
+    line-height: 1.8;
+    color: #c5c5d0;
+}
+
+/* GROWTH STRATEGIES */
+
+.strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.strategy-card {
+    background: #14141d;
+    border: 1px solid #292936;
+    border-radius: 12px;
+    padding: 28px;
+    transition: 0.3s ease;
+}
+
+.strategy-card:hover {
+    border-color: #ff4fa3;
+    transform: translateY(-5px);
+}
+
+.strategy-icon {
+    font-size: 2rem;
+}
+
+.strategy-card h3 {
+    margin: 15px 0;
+}
+
+.strategy-card p {
+    color: #c5c5d0;
+    line-height: 1.8;
+}
+
+/* ANALYTICS */
+
+.analytics-section {
+    background: #11111b;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.analytics-card {
+    background: #191923;
+    padding: 28px;
+    border-radius: 12px;
+    border-bottom: 3px solid #ff4fa3;
+}
+
+.analytics-card>span {
+    font-size: 2rem;
+}
+
+.analytics-card h3 {
+    margin: 15px 0;
+}
+
+.analytics-card p {
+    color: #c5c5d0;
+    line-height: 1.8;
+}
+
+/* DIGITAL TOOLS */
+
+.growth-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.growth-tool-card {
+    background: #14141d;
+    border: 1px solid #292936;
+    padding: 28px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.growth-tool-card:hover {
+    border-color: #36dce8;
+    transform: translateY(-5px);
+}
+
+.growth-tool-card .tool-icon {
+    font-size: 2rem;
+}
+
+.growth-tool-card h3 {
+    margin: 15px 0;
+    color: #ff70b5;
+}
+
+.growth-tool-card p {
+    color: #c5c5d0;
+    line-height: 1.8;
+}
+
+.growth-tool-card a {
+    display: inline-block;
+    margin-top: 18px;
+    color: #36dce8;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.growth-tool-card a:hover {
+    color: #ff4fa3;
+}
+
+/* FINAL SECTION */
+
+.grow-cta {
+    background: linear-gradient(135deg,
+            #180c20,
+            #101d29);
+    text-align: center;
+}
+
+.grow-cta h2 {
+    line-height: 1.5;
+}
+
+.grow-cta p:not(.section-label) {
+    max-width: 650px;
+    margin: 20px auto 30px;
+    line-height: 1.8;
+    color: #c5c5d0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 768px) {
+
+    .grow-hero {
+        min-height: 480px;
+    }
+
+    .grow-hero-content {
+        padding: 65px 6%;
+    }
+
+    .grow-hero-overlay {
+        background: rgba(5, 5, 12, 0.72);
+    }
+
+    .algorithm-grid,
+    .strategy-grid,
+    .analytics-grid,
+    .growth-tools-grid {
+        grid-template-columns: 1fr;
     }
 
 }

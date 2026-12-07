@@ -1,6 +1,9 @@
+
 // =========================================
 // T.Q. CONTENT IDEA GENERATOR
 // =========================================
+
+// CONTENT IDEAS
 
 const contentIdeas = [
     {
@@ -40,26 +43,54 @@ const contentIdeas = [
     }
 ];
 
-const generateButton = document.querySelector("#generate-idea");
+// =========================================
+// SELECT HTML ELEMENTS
+// =========================================
 
-if (generateButton) {
+const generateButton = document.querySelector("#generate-idea");
+const ideaCategory = document.querySelector("#idea-category");
+const ideaTitle = document.querySelector("#idea-title");
+const ideaDescription = document.querySelector("#idea-description");
+
+// TRACK THE PREVIOUS IDEA
+
+let previousIdea = -1;
+
+// =========================================
+// GENERATE A RANDOM CONTENT IDEA
+// =========================================
+
+if (
+    generateButton &&
+    ideaCategory &&
+    ideaTitle &&
+    ideaDescription
+) {
 
     generateButton.addEventListener("click", function () {
 
-        const randomIndex = Math.floor(
-            Math.random() * contentIdeas.length
+        let randomIndex;
+
+        // Avoid displaying the same idea twice in a row
+        do {
+            randomIndex = Math.floor(
+                Math.random() * contentIdeas.length
+            );
+        } while (
+            randomIndex === previousIdea &&
+            contentIdeas.length > 1
         );
 
+        // Remember the selected idea
+        previousIdea = randomIndex;
+
+        // Get the selected idea
         const selectedIdea = contentIdeas[randomIndex];
 
-        document.querySelector("#idea-category").textContent =
-            selectedIdea.category;
-
-        document.querySelector("#idea-title").textContent =
-            selectedIdea.title;
-
-        document.querySelector("#idea-description").textContent =
-            selectedIdea.description;
+        // Display the selected content idea
+        ideaCategory.textContent = selectedIdea.category;
+        ideaTitle.textContent = selectedIdea.title;
+        ideaDescription.textContent = selectedIdea.description;
 
     });
 
