@@ -316,6 +316,77 @@
 
         </section>
 
+        <!-- CONTENT PLANNER FORM -->
+
+        <section class="planner-section" id="content-planner">
+
+            <div class="section-container">
+
+                <p class="section-label">PLAN YOUR NEXT CREATION</p>
+
+                <h2>Build Your Content Plan</h2>
+
+                <p class="section-description">
+                    Have an idea in mind? Fill in the details below
+                    and start planning your next piece of content.
+                </p>
+
+                <form id="creator-form">
+
+                    <div class="form-group">
+                        <label for="content-topic">What do you want to create?</label>
+                        <input type="text" id="content-topic" name="content-topic" placeholder="e.g. A day in my life"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content-platform">Which platform will you use?</label>
+                        <select id="content-platform" name="content-platform" required>
+                            <option value="">Choose a platform</option>
+                            <option value="TikTok">TikTok</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="Blog">Blog</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content-format">Choose your content format</label>
+                        <select id="content-format" name="content-format" required>
+                            <option value="">Choose a format</option>
+                            <option value="Video">Video</option>
+                            <option value="Photography">Photography</option>
+                            <option value="Graphic design">Graphic design</option>
+                            <option value="Blog post">Blog post</option>
+                            <option value="Podcast">Podcast</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content-audience">Who is your target audience?</label>
+                        <textarea id="content-audience" name="content-audience" rows="4"
+                            placeholder="Describe the people you want to reach..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="create-hero-button">
+                        Create My Plan
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+
+                </form>
+
+                <div id="plan-result" aria-live="polite"></div>
+
+                <div id="saved-plans">
+                    <h3>Your Saved Content Plans</h3>
+                    <div id="saved-plans-list"></div>
+                </div>
+
+            </div>
+
+        </section>
+
 
         <!-- CONTENT IDEA GENERATOR -->
 

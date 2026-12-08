@@ -95,3 +95,88 @@ if (
     });
 
 }
+
+/* =========================
+   CONTENT PLANNER FORM
+   ========================= */
+
+const creatorForm = document.querySelector("#creator-form");
+const planResult = document.querySelector("#plan-result");
+
+// Retrieve previously saved plans from localStorage
+let creatorPlans = JSON.parse(localStorage.getItem("creatorPlans")) || [];
+
+// Create a function to handle form submissions
+function handleCreatorFormSubmit(event) {
+
+    // Prevent the page from refreshing
+    event.preventDefault();
+
+    // Get information entered by the visitor
+    const topic = document.querySelector("#content-topic").value.trim();
+    const platform = document.querySelector("#content-platform").value;
+    const format = document.querySelector("#content-format").value;
+    const audience = document.querySelector("#content-audience").value.trim();
+
+    // Create a content plan object
+    const newPlan = {
+        topic: topic,
+        platform: platform,
+        format: format,
+        audience: audience
+    };
+
+    // Add the new plan to the array
+    creatorPlans.push(newPlan);
+
+    // Save the plans in the browser
+    localStorage.setItem("creatorPlans", JSON.stringify(creatorPlans));
+    // Refresh the saved plans displayed on the page
+    displaySavedPlans();
+
+    // Display the submitted plan
+    planResult.textContent =
+        `Your content plan has been saved! Your topic is "${topic}". 
+        You will create a ${format} for ${platform}, 
+        targeting: ${audience}.`;
+
+    // Clear the form
+    creatorForm.reset();
+}
+
+// Listen for form submission
+if (creatorForm && planResult) {
+    creatorForm.addEventListener("submit", handleCreatorFormSubmit);
+}
+
+function displaySavedPlans() {
+    const savedPlansList = document.querySelector("#saved-plans-list");
+
+    if (!savedPlansList) return;
+
+    savedPlansList.innerHTML = "";
+
+    creatorPlans.forEach((plan) => {
+        const planCard = document.createElement("div");
+        planCard.classList.add("saved-plan");
+
+        const heading = document.createElement("h4");
+        heading.textContent = plan.topic;
+
+        const platform = document.createElement("p");
+        platform.textContent = `Platform: ${plan.platform}`;
+
+        const format = document.createElement("p");
+        format.textContent = `Format: ${plan.format}`;
+
+        const audience = document.createElement("p");
+        audience.textContent = `Audience: ${plan.audience}`;
+
+        planCard.append(heading, platform, format, audience);
+
+        savedPlansList.appendChild(planCard);
+    });
+}
+
+// Display saved plans when the page loads
+window.addEventListener("load", displaySavedPlans);

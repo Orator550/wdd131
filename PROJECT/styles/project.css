@@ -1584,3 +1584,121 @@ button:focus-visible {
         font-size: 3.2rem;
     }
 }
+
+/* =========================
+   CONTENT PLANNER FORM
+   ========================= */
+
+.planner-section {
+    background: var(--dark-gray);
+    padding: 80px 20px;
+}
+
+.planner-section h2 {
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.planner-section .section-description {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+#creator-form {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px;
+    background: var(--black);
+    border: 1px solid var(--pink);
+    border-radius: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: var(--white);
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--dark-gray);
+    color: var(--white);
+    border: 1px solid #555;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--teal);
+    border-color: var(--teal);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#creator-form button {
+    cursor: pointer;
+    border: none;
+}
+
+#plan-result {
+    max-width: 650px;
+    margin: 25px auto 0;
+    color: var(--white);
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    #creator-form {
+        padding: 22px;
+    }
+
+    .planner-section {
+        padding: 55px 15px;
+    }
+}
+
+/* SAVED CONTENT PLANS */
+
+#saved-plans {
+    max-width: 650px;
+    margin: 35px auto 0;
+    color: var(--white);
+}
+
+#saved-plans h3 {
+    color: var(--pink);
+    margin-bottom: 20px;
+}
+
+.saved-plan {
+    background: var(--black);
+    border: 1px solid var(--teal);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.saved-plan h4 {
+    color: var(--pink);
+    margin-bottom: 10px;
+}
+
+.saved-plan p {
+    margin-bottom: 6px;
+}
